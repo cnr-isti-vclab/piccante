@@ -283,7 +283,7 @@ public:
         }
 
         //Init
-        int S = int(sqrtf(img->widthf * img->heightf) / float(nSuperPixels));
+        int S = int(sqrtf(img->widthf * img->heightf / float(nSuperPixels)));
 
         if(S < 1) {
             return;

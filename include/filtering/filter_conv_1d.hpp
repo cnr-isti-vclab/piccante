@@ -33,6 +33,7 @@ class FilterConv1D: public Filter
 {
 protected:
     int dirs[3];
+    bool bReflectBoundary;
     float *data; //NOTE: this an external pointer; NEVER release it!
     int kernelSize, halfKernelSize;
 
@@ -83,6 +84,36 @@ public:
      * @param z
      */
     void changePass(int x, int y, int z);
+
+    /**
+     * @brief setReflectBoundary selects reflection without repeating edges.
+     * The default remains Piccante's clamped (replicated) boundary.
+     */
+    void setReflectBoundary(bool bReflectBoundary)
+    {
+        this->bReflectBoundary = bReflectBoundary;
+    }
+
+    /**
+     * @brief reflectIndex reflects arbitrary indices, excluding the edge.
+     */
+    static int reflectIndex(int index, int size)
+    {
+        if(size <= 1) {
+            return 0;
+        }
+
+        long long period = 2LL * (size - 1);
+        long long ret = static_cast<long long>(index) % period;
+        if(ret < 0) {
+            ret += period;
+        }
+        if(ret >= size) {
+            ret = period - ret;
+        }
+
+        return int(ret);
+    }
 
     /**
      * @brief execute
@@ -138,6 +169,7 @@ PIC_INLINE FilterConv1D::FilterConv1D()
 {
     kernelSize = 0;
     halfKernelSize = 0;
+    bReflectBoundary = false;
     data = NULL;
 
     dirs[0] = 0;
@@ -145,7 +177,7 @@ PIC_INLINE FilterConv1D::FilterConv1D()
     dirs[2] = 0;
 }
 
-PIC_INLINE FilterConv1D::FilterConv1D(float *data, int kernelSize, int direction = 0)
+PIC_INLINE FilterConv1D::FilterConv1D(float *data, int kernelSize, int direction = 0) : FilterConv1D()
 {
     update(data, kernelSize, direction);
 }
@@ -168,7 +200,7 @@ PIC_INLINE void FilterConv1D::update(float *data, int kernelSize, int direction)
 
     this->halfKernelSize = kernelSize >> 1;
 
-    if(direction > 0) {
+    if(direction >= 0) {
         dirs[ direction      % 3] = 1;
         dirs[(direction + 1) % 3] = 0;
         dirs[(direction + 2) % 3] = 0;
@@ -230,6 +262,12 @@ PIC_INLINE void FilterConv1D::ProcessBBox(Image *dst, ImageVec src, BBox *box)
                     int ci = i + tmpCoord * dirs[1];
                     //Address cm
                     int cm = m + tmpCoord * dirs[2];
+
+                    if(bReflectBoundary) {
+                        ci = reflectIndex(ci, source->width);
+                        cj = reflectIndex(cj, source->height);
+                        cm = reflectIndex(cm, source->frames);
+                    }
 
                     float *tmpSource = (*source)(ci, cj, cm);
 

@@ -19,6 +19,7 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #define PIC_IO_JSON
 
 #include <stdio.h>
+#include <fstream>
 #include <string>
 #include <set>
 #include <regex>
@@ -417,6 +418,49 @@ public:
      {
      }
 
+    /**
+     * @brief release releases a tree returned by parse. Children are owned.
+     * @return NULL, to allow root = JSONFile::release(root).
+     */
+    static JSONValue *release(JSONValue *root)
+    {
+        if(root == NULL) {
+            return NULL;
+        }
+
+        switch(root->type) {
+            case JOBJECT: {
+                JSONObject *object = static_cast<JSONObject *>(root);
+                for(size_t i = 0; i < object->values.size(); i++) {
+                    release(object->values[i]);
+                }
+                delete object;
+            } break;
+
+            case JARRAY: {
+                JSONArray *array = static_cast<JSONArray *>(root);
+                for(size_t i = 0; i < array->array.size(); i++) {
+                    release(array->array[i]);
+                }
+                delete array;
+            } break;
+
+            case JNUMBER: {
+                delete static_cast<JSONNumber *>(root);
+            } break;
+
+            case JSTRING: {
+                delete static_cast<JSONString *>(root);
+            } break;
+
+            default: {
+                delete root;
+            } break;
+        }
+
+        return NULL;
+    }
+
      /**
       * @brief parseNumber
       * @param str
@@ -661,7 +705,7 @@ public:
                          }
                      }
                      else {
-                         return NULL;
+                         return release(root);
                      }
                  }
 
@@ -679,7 +723,7 @@ public:
                          }
                      }
                      else {
-                         return NULL;
+                         return release(root);
                      }
                  }
 
@@ -697,7 +741,7 @@ public:
                          }
                      }
                      else {
-                         return NULL;
+                         return release(root);
                      }
                  }
 

@@ -65,7 +65,7 @@ protected:
      */
     void ProcessBBox(Image *dst, ImageVec src, BBox *box)
     {
-        int totChannels =  CLAMPi(int(channels_vec.size()), 0, src[0]->channels);
+        int totChannels = int(channels_vec.size());
 
         for(int p = box->z0; p < box->z1; p++) {
             for(int j = box->y0; j < box->y1; j++) {
@@ -75,7 +75,7 @@ protected:
                     float *dataIn = (*src[0])(i, j, p);
 
                     for(int k = 0; k < totChannels; k++) {
-                        int index = channels_vec[k];
+                        int index = Clamp(channels_vec[k], 0, src[0]->channels - 1);
                         dataOut[k] = dataIn[index];
                     }
                 }
@@ -104,9 +104,13 @@ public:
     {
         this->channels_vec = channels_vec;
         
-        int n = this->channels_vec.size();
+        if(this->channels_vec.empty()) {
+            this->channels_vec.push_back(0);
+        }
+
+        int n = int(this->channels_vec.size());
         for(int i = 0; i < n; i++) {
-            this->channels_vec[i] = CLAMPi(this->channels_vec[i], 0, n - 1);
+            this->channels_vec[i] = MAX(this->channels_vec[i], 0);
         }
     }
 

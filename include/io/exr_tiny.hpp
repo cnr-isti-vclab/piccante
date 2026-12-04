@@ -127,8 +127,8 @@ PIC_INLINE bool WriteEXR(std::string nameFile, float *data, int width,
      image.width = width;
      image.height = height;
 
-     image.pixel_types = (int *)malloc(sizeof(int) * image.num_channels);
-     image.requested_pixel_types = (int *)malloc(sizeof(int) * image.num_channels);
+    image.pixel_types = new int [image.num_channels];//(int *)malloc(sizeof(int) * image.num_channels);
+    image.requested_pixel_types = new int[image.num_channels];//(int *)malloc(sizeof(int) * image.num_channels);
      for (int i = 0; i < image.num_channels; i++) {
        image.pixel_types[i] = TINYEXR_PIXELTYPE_FLOAT; // pixel type of input image
        image.requested_pixel_types[i] = TINYEXR_PIXELTYPE_HALF; // pixel type of output image to be stored in .EXR

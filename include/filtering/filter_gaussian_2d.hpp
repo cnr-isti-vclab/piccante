@@ -75,6 +75,22 @@ public:
     }
 
     /**
+     * @brief updateKernel uses a fixed odd kernel without changing defaults.
+     */
+    void updateKernel(float sigma, int kernelSize)
+    {
+        filter->updateKernel(sigma, kernelSize, 0);
+    }
+
+    /**
+     * @brief setReflectBoundary selects reflection for both separable passes.
+     */
+    void setReflectBoundary(bool bReflectBoundary)
+    {
+        filter->setReflectBoundary(bReflectBoundary);
+    }
+
+    /**
      * @brief execute
      * @param imgIn
      * @param imgOut

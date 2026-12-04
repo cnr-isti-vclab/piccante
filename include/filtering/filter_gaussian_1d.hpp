@@ -62,17 +62,37 @@ public:
      */
     void update(float sigma, int direction = 0)
     {
-        if(this->sigma != sigma) {
-            this->sigma = sigma;
+        if(sigma <= 0.0f) {
+            return;
+        }
 
-            if(pg != NULL) {
+        int kernelSize = PrecomputedGaussian::getKernelSize(sigma);
+        kernelSize = ((kernelSize >> 1) << 1) + 1;
+        updateKernel(sigma, kernelSize, direction);
+    }
+
+    /**
+     * @brief updateKernel uses an explicit odd kernel size.
+     * An externally supplied PrecomputedGaussian is never deleted here.
+     */
+    void updateKernel(float sigma, int kernelSize, int direction = 0)
+    {
+        if(sigma <= 0.0f || kernelSize < 3 || (kernelSize % 2) == 0) {
+            return;
+        }
+
+        if(pg == NULL || !bPgOwned || this->sigma != sigma ||
+           pg->kernelSize != kernelSize) {
+            if(pg != NULL && bPgOwned) {
                 delete pg;
             }
 
-            pg = new PrecomputedGaussian(sigma);
+            pg = new PrecomputedGaussian();
+            pg->calculateKernel(sigma, kernelSize);
+            this->sigma = sigma;
+            bPgOwned = true;
         }
 
-        bPgOwned = true;
         FilterConv1D::update(pg->coeff, pg->kernelSize, direction);
     }
 
@@ -112,15 +132,13 @@ PIC_INLINE FilterGaussian1D::FilterGaussian1D(float sigma, int direction = 0)
 
 PIC_INLINE FilterGaussian1D::FilterGaussian1D(PrecomputedGaussian *pg, int direction = 0)
 {
-    if(pg == NULL) {
-        #ifdef PICE_DEBUG
-            printf("Error no precomputed gaussian values.\n");
-        #endif
-        return;
-    }
-
     this->pg = pg;
     bPgOwned = false;
+    sigma = pg != NULL ? pg->sigma : 0.0f;
+
+    if(pg == NULL) {
+        return;
+    }
 
     FilterConv1D::update(pg->coeff, pg->kernelSize, direction);
 }
