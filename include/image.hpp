@@ -1565,7 +1565,9 @@ PIC_INLINE float *Image::getMeanVal(BBox *box = NULL, float *ret = NULL)
 
     float totf = float(box->Size());
 
-    Arrayf::div(ret, channels, totf);
+    if (totf > 0.0f) {
+        Arrayf::div(ret, channels, totf);
+    }
 
     return ret;
 }
