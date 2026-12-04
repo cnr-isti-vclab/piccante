@@ -359,7 +359,10 @@ public:
     float unproject(int ind)
     {
         float indf = float(ind);
-        float y = ((indf * deltaMaxMin) / nBinf) + fMin;
+        float y = 0.0f;
+        if (nBinf > 0.0f) {
+            y = ((indf * deltaMaxMin) / nBinf) + fMin;
+        }
         return unprojectDomain(y);
     }
 
@@ -451,8 +454,9 @@ public:
     
         bin_c = Arrayf::cumsum(bin_nor, nBin, bin_c);
 
-        if(bNormalized) {
-            Arrayf::div(bin_c, nBin, bin_c[nBin - 1]);
+        int nBinMinus1 = (nBin - 1);
+        if(bNormalized && (nBinMinus1 > 0)) {            
+            Arrayf::div(bin_c, nBin, bin_c[nBinMinus1]);
         }
 
         return bin_c;

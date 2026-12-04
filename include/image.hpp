@@ -677,8 +677,8 @@ public:
      */
     void getNormalizedCoords(int x, int y, float &nx, float &ny)
     {
-        nx = float(x) / width1f;
-        ny = float(y) / height1f;
+        nx = (wdith > 1) ?  float(x) / width1f  : 0.0f;
+        ny = (height > 1) ? float(y) / height1f : 0.0f;
     }
 
     /**
@@ -1743,8 +1743,10 @@ PIC_INLINE float *Image::getLogMeanVal(BBox *box = NULL, float *ret = NULL)
 
     float totf = float(box->Size());
 
-    for(int l = 0; l < channels; l++) {
-        ret[l] = expf(ret[l] / totf);
+    if(totf > 0.0f) {
+        for(int l = 0; l < channels; l++) {
+            ret[l] = expf(ret[l] / totf);
+        }
     }
 
     return ret;
