@@ -229,7 +229,7 @@ public:
             return;
         }
 
-        if(nBin < 1 || type == VS_LDR) {
+        if(nBin <= 1 || type == VS_LDR) {
             nBin = 256;
         }
 

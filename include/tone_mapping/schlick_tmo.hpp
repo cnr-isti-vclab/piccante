@@ -75,6 +75,10 @@ protected:
         }
 
         float cSqrtLminLmax = sqrtf(LMin * LMax);
+        
+        if (Lmin < 1e-9f) {
+            bNonUniform = false;
+        }
 
         #pragma omp parallel for
         for(int i = 0; i < images[0]->size(); i++) {

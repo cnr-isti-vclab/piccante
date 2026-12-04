@@ -228,14 +228,11 @@ protected:
         delete[] counter;
         delete[] col_values;
         delete[] mPixel;
+        
+        setNULL();
     }
-
-public:
-
-    /**
-     * @brief Slic
-     */
-    Slic()
+    
+    void setNULL()
     {
         lap_img = NULL;
         labels_distance = NULL;
@@ -245,6 +242,16 @@ public:
         counter = NULL;
         col_values = NULL;
         mPixel = NULL;
+    }
+
+public:
+
+    /**
+     * @brief Slic
+     */
+    Slic()
+    {
+        setNULL();
     }
 
     /**
