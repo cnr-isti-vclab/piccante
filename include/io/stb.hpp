@@ -77,12 +77,17 @@ PIC_INLINE unsigned char *ReadSTB(std::string nameFile, int &width,
  * @return
  */
 PIC_INLINE bool WriteSTB(std::string nameFile, unsigned char *data, int width, int height,
-                int channels = 3)
+                int channels = 3, int jpegQuality = 95)
 {
     int tmp = 0;
 
     #ifndef PIC_STB_DISABLE
+    if (getLabelLDRExtension(nameFile) == IO_JPG) {
+        tmp = stbi_write_jpg(nameFile.c_str(), width, height, channels, data, jpegQuality);
+    } else {
         tmp = stbi_write_png(nameFile.c_str(), width, height, channels, (void*) data, 0);
+    }
+    
     #endif
     
     return (tmp == 1);
