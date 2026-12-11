@@ -191,14 +191,25 @@ public:
      */
     static T *linspace(T minVal, T maxVal, int n, T *ret)
     {
-        if (n < 2) {
+        if (n < 1) {
             return ret;
         }
         
-        T step = (maxVal - minVal) / (n - 1);
-        int tmp = n;
+        if(ret == NULL) {
+            ret = new T[n];
+        }
+        
+        ret[0] = minVal;
+        if (n == 1) {
+            return ret;
+        }
+        
+        for(int i = 1; i < (n - 1); i++) {
+            ret[i] = (maxVal * T(i) + minVal * T(n - 1 - i)) / T(n - 1);
+        }
+        ret[n - 1] = maxVal;
 
-        return genRange(minVal, step, maxVal, ret, tmp);
+        return ret;
     }
 
     /**
