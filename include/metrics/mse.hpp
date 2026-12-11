@@ -84,9 +84,9 @@ PIC_INLINE double MSE(Image *ori, Image *cmp, bool bLargeDifferences = false, ME
  * @param nBit is the number of bits used for the discretization.
  * @return It returns the MSE value between ori and cmp.
  */
-PIC_INLINE double MSE(Image *ori, Image *cmp, float gamma = 2.2f, float fstop = 0.0f, int nBit = 8)
+PIC_INLINE double MSE(Image *ori, Image *cmp, float gamma, float fstop = 0.0f, int nBit = 8)
 {
-    if(ori == NULL || cmp == NULL) {
+    if((ori == NULL) || (cmp == NULL)) {
         return -2.0;
     }
 
@@ -143,7 +143,8 @@ PIC_INLINE double MSE(Image *ori, Image *cmp, float gamma = 2.2f, float fstop = 
  */
 PIC_INLINE double RMSE(Image *ori, Image *cmp, bool bLargeDifferences = false, METRICS_DOMAIN type = MD_LIN)
 {
-    return sqrt(MSE(ori, cmp, bLargeDifferences, type));
+    double mse = MSE(ori, cmp, bLargeDifferences, type);
+    return (mse > 0.0) ? sqrt(mse) : mse;
 }
 
 } // end namespace pic

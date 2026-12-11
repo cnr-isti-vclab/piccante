@@ -677,7 +677,7 @@ public:
      */
     void getNormalizedCoords(int x, int y, float &nx, float &ny)
     {
-        nx = (wdith > 1) ?  float(x) / width1f  : 0.0f;
+        nx = (width > 1) ?  float(x) / width1f  : 0.0f;
         ny = (height > 1) ? float(y) / height1f : 0.0f;
     }
 
