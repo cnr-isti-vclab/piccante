@@ -315,11 +315,8 @@ PIC_INLINE Image *FilterBilateral2DG::Process(ImageVec imgIn, Image *imgOut)
         delete[] edgeMinVal;
 
         float *edgeMaxVal = edge->getMaxVal(NULL, NULL);
-        int index_min;
         edge_max_val = Arrayf::getMax(edgeMaxVal, edge->channels, index);
         delete[] edgeMaxVal;
-
-
     }
 
     //Range in [0,1]

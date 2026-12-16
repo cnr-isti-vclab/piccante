@@ -24,6 +24,7 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 namespace pic {
 
 const double C_SINGULARITY = 1e-6;
+const float C_SINGULARITYf = 1e-6f;
 const double C_LARGE_DIFFERENCES = 1e6;
 const float  C_LARGE_DIFFERENCESf = 1e6f;
 
@@ -43,7 +44,7 @@ PIC_INLINE float changeDomain(float x, METRICS_DOMAIN type = MD_LIN)
     } break;
 
     case MD_LOG10: {
-        return log10f(MAX(x, C_SINGULARITY));
+        return log10f(MAX(x, C_SINGULARITYf));
     } break;
 
     case MD_PU21: {

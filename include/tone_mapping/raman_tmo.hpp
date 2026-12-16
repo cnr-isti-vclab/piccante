@@ -94,7 +94,7 @@ protected:
         int width  = imgIn[0]->width;
         int height = imgIn[0]->height;
 
-        float sigma_s = K1 * MIN(width, height);
+        float sigma_s = K1 * float(MIN(width, height));
 
         updateImage(imgIn[0]);
 

@@ -39,7 +39,7 @@ public:
      * @param y
      * @param vOut
      */
-    void SampleImage(Image *img, float x, float y, float *vOut)
+    void SampleImage(Image* img, float x, float y, float* vOut)
     {
         //TODO: there's a reason for this, but I don't know it now
         //	x = CLAMPi(x, 0.0f, 1.0f);

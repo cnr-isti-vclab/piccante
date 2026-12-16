@@ -25,6 +25,7 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #include <regex>
 #include <vector>
 #include <stack>
+
 #include "../base.hpp"
 #include "../util/string.hpp"
 #include "../util/math.hpp"
@@ -48,6 +49,11 @@ public:
     {
         lookingForValue = false;
         type = JNULL;
+    }
+
+    ~JSONValue()
+    {
+
     }
 
     void setTrue()
@@ -151,6 +157,11 @@ public:
         this->type = JSTRING;
     }
 
+    ~JSONString()
+    {
+        this->str.clear();
+    }
+
     JSONString(std::string str)
     {
         this->str = str;
@@ -178,6 +189,11 @@ public:
         numf = 0.0;
         numi = 0;
         type = JNUMBER;
+    }
+
+    ~JSONNumber()
+    {
+
     }
 
     float getFloat()
@@ -230,6 +246,15 @@ public:
         type = JARRAY;
     }
 
+    ~JSONArray()
+    {
+        for (JSONValue* ptr : array) {
+            delete ptr;
+        }
+
+        array.clear();
+    }
+
     int size()
     {
         return int(array.size());
@@ -267,6 +292,17 @@ public:
     JSONObject()
     {
         type = JOBJECT;
+    }
+
+    ~JSONObject()
+    {
+        names.clear();
+
+        for (JSONValue* ptr : values) {
+            delete ptr;
+        }
+
+        values.clear();
     }
 
     bool empty()
@@ -633,8 +669,6 @@ public:
          while (getline(in, line)) {
              lines += "\n" + line;
          }
-         bool bParse = true;
-
 
          int c = 0;
          JSONValue* last_caller = NULL;
