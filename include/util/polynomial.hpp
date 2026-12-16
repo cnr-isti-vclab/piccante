@@ -31,6 +31,7 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
         #include "../externals/Eigen/Eigenvalues"
     #else
         #include <Eigen/QR>
+        #include <Eigen/Eigenvalues>
     #endif
 #endif
 
@@ -606,7 +607,7 @@ public:
 
         return bOut;
 #else
-        return true;
+        return false;
 #endif
     }
 
