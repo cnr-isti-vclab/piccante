@@ -36,8 +36,8 @@ public:
      */
     TransformData()
     {
-        x = 0.0f;
-        y = 0.0f;
+        x = 0;
+        y = 0;
         angle = 0.0f;
         scale = 1.0f;
         gain = 1.0f;
