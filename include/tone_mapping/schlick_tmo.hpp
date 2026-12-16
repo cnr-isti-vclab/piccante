@@ -76,7 +76,7 @@ protected:
 
         float cSqrtLminLmax = sqrtf(LMin * LMax);
         
-        if (Lmin < 1e-9f) {
+        if (LMin < 1e-9f) {
             bNonUniform = false;
         }
 
