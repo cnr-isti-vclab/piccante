@@ -181,6 +181,23 @@ inline std::string getFileNameOnly(std::string name)
 }
 
 /**
+ * @brief isAbsolutePath
+ * @param name is the input name with global/local path and extension
+ * @return it returns true or false
+ */
+bool isAbsolutePath(std::string name)
+{
+    //check if it is an absolute path
+    bool ret = (name[0] == '/');
+
+    #ifdef _WIN32
+        ret = ret || (name[0] == '\\') || (name.size() >= 3 && name[1] == ':' && (name[2] == '/' || name[2] == '\\'));
+    #endif
+    
+    return ret;
+}
+
+/**
  * @brief getExtension gets the extension of a file name.
  * @param name
  * @return
